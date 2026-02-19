@@ -1,26 +1,250 @@
 @import "tailwindcss";
 
+/* ============================================
+   USDC Design System — Tailwind CSS v4 Tokens
+   ============================================ */
+
+@theme {
+  /* ---- Brand Colors ---- */
+  --color-primary: #2EE5FF;
+  --color-primary-light: #7AF0FF;
+  --color-primary-dark: #00B8D9;
+  --color-accent: #4AEABC;
+  --color-accent-light: #7FF0D5;
+
+  /* ---- Surface / Background Colors ---- */
+  --color-bg: #0A0E17;
+  --color-surface: #111827;
+  --color-surface-hover: #1A2332;
+  --color-surface-border: #1E293B;
+  --color-border: #2A3444;
+
+  /* ---- Text Colors ---- */
+  --color-text: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-tertiary: #64748B;
+
+  /* ---- Semantic Colors ---- */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #2EE5FF;
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(46, 229, 255, 0.15);
+  --shadow-glow-strong: 0 0 40px rgba(46, 229, 255, 0.25);
+
+  /* ---- Animation ---- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* ---- Font Family ---- */
+  --font-heading: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* ---- Brand Gradients (CSS custom properties, not @theme) ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gradient-brand: linear-gradient(135deg, #4AEABC 0%, #2EE5FF 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #7FF0D5 0%, #7AF0FF 100%);
+  --gradient-subtle: linear-gradient(180deg, #0F1923 0%, #0A0E17 100%);
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================================
+   Base Styles
+   ============================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Smooth scrolling ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---- Selection styling ---- */
+::selection {
+  background-color: rgba(46, 229, 255, 0.25);
+  color: #F1F5F9;
+}
+
+/* ---- Scrollbar styling (Webkit) ---- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.gradient-brand {
+  background: var(--gradient-brand);
+}
+
+.gradient-brand-hover:hover {
+  background: var(--gradient-brand-hover);
+}
+
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow {
+  box-shadow: var(--shadow-glow);
+}
+
+.glow-strong {
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-surface-border);
+}
+
+/* ============================================
+   Typography Hierarchy
+   ============================================ */
+
+/* Hero Heading — Inter Tight, 500–600 */
+.text-hero {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Section Title — Inter Tight, 500 */
+.text-section-title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Body Text — IBM Plex Sans, 300–400 (default body) */
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+}
+
+.text-body-medium {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Labels — IBM Plex Sans, 500 */
+.text-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Numbers / Metrics — Inter Tight, 600 */
+.text-metric {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Heading base styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================
+   Sterling Gate Navigation Styles
+   ============================================ */
+
+.site-header-wrapper {
+  will-change: transform;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.nav-link-text {
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+/* Menu Item Hover Effects */
+.menu-list-item {
+  opacity: 0;
+  /* Handled by GSAP */
+  transform-origin: left center;
+}
+
+.bg-shape {
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.shape-element {
+  transform-origin: center center;
+  vector-effect: non-scaling-stroke;
+}
+
+.menu-bg {
+  z-index: 0;
+}
+
+.backdrop-layer {
+  will-change: transform;
 }

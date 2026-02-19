@@ -1,65 +1,62 @@
-import Image from "next/image";
+import React from 'react'
+import { SterlingGateKineticNavigation } from "@/components/ui/navigation";
+import { HeroScrollSequence } from "@/components/HeroScrollSequence";
+import { RoadmapTimeline } from "@/components/RoadmapTimeline";
+import { LatestNews } from "@/components/LatestNews";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="w-full min-h-screen">
+      <SterlingGateKineticNavigation />
+
+      {/* Scroll-Driven Hero Sequence */}
+      <HeroScrollSequence />
+
+      {/* Shapes Section for Scroll Testing */}
+      <section className="py-32 px-4">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 className="text-section-title text-4xl md:text-5xl mb-8">Seamless Integration</h2>
+            <p className="text-body text-lg text-text-secondary mb-6">
+              Connect your business to the world with our advanced API infrastructure. Built for developers, designed for scale.
+            </p>
+            <ul className="space-y-4">
+              {[1, 2, 3].map((i) => (
+                <li key={i} className="flex items-center gap-4 text-text-secondary">
+                  <div className="w-2 h-2 rounded-full bg-accent"></div>
+                  <span>Enterprise-grade security</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="aspect-square rounded-3xl bg-surface border border-white/5 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/5 opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-primary blur-[100px] rounded-full"></div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Roadmap Timeline */}
+      <RoadmapTimeline />
+
+      {/* Metrics Section */}
+      <section className="py-32 bg-surface/30">
+        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+          {[
+            { label: "Total Volume", value: "$1.2T+" },
+            { label: "Transactions", value: "500M+" },
+            { label: "Countries", value: "190+" },
+          ].map((item, i) => (
+            <div key={i}>
+              <p className="text-metric text-5xl md:text-6xl text-white mb-2">{item.value}</p>
+              <p className="text-label text-text-secondary uppercase tracking-wider">{item.label}</p>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+      <LatestNews />
+      <Footer />
     </div>
-  );
+  )
 }
